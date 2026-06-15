@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roseburg, OR — Personal Checking & CD Comparison</title>
+<style>
+  :root{
+    --ink:#1a2433; --muted:#5d6b7d; --line:#e2e8f0; --line2:#cdd6e2;
+    --bg:#f6f8fb; --card:#ffffff; --accent:#1f6feb; --accent-soft:#eaf2ff;
+    --bank:#2563eb; --bank-soft:#eef4ff; --cu:#0f9d6b; --cu-soft:#e9f8f1;
+    --yes:#0f9d6b; --no:#b4404a; --partial:#c07a13; --warn:#8a6d00;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;padding:32px 20px 80px;}
+  .wrap{max-width:1280px;margin:0 auto;}
+  h1{font-size:26px;margin:0 0 4px;letter-spacing:-.3px;}
+  .sub{color:var(--muted);margin:0 0 6px;font-size:14px;}
+  .asof{color:var(--muted);font-size:12.5px;margin:0 0 26px;}
+  h2{font-size:19px;margin:42px 0 4px;letter-spacing:-.2px;display:flex;align-items:center;gap:10px;}
+  h2 .tag{font-size:11px;font-weight:600;color:#fff;background:var(--accent);padding:2px 9px;border-radius:20px;letter-spacing:.3px;}
+  .lead{color:var(--muted);font-size:13.5px;margin:0 0 16px;max-width:880px;}
+
+  /* round-up highlight strip */
+  .roundup{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:18px 20px;margin:8px 0 8px;box-shadow:0 1px 2px rgba(20,30,50,.04);}
+  .roundup h3{margin:0 0 4px;font-size:16px;}
+  .roundup p{margin:0 0 14px;color:var(--muted);font-size:13.5px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;
+    border:1px solid var(--line2);border-radius:30px;padding:6px 13px 6px 11px;background:#fff;}
+  .dot{width:9px;height:9px;border-radius:50%;flex:none;}
+  .dot.y{background:var(--yes)} .dot.n{background:var(--no)} .dot.p{background:var(--partial)}
+  .chip small{color:var(--muted);font-weight:400;}
+
+  .tablecard{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    overflow:hidden;box-shadow:0 1px 2px rgba(20,30,50,.04);}
+  .scroll{overflow-x:auto;}
+  table{border-collapse:collapse;width:100%;font-size:13px;min-width:880px;}
+  thead th{position:sticky;top:0;background:#f0f4f9;color:#36465b;text-align:left;
+    font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;
+    padding:11px 14px;border-bottom:1px solid var(--line2);white-space:nowrap;}
+  tbody td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover td{background:#fafcff;}
+  .acct{font-weight:600;color:var(--ink);}
+  .note{color:var(--muted);font-size:12px;display:block;margin-top:2px;}
+
+  /* institution group header row */
+  .grp td{background:var(--bank-soft);font-weight:700;color:#13315c;font-size:13px;
+    text-transform:none;letter-spacing:0;padding:9px 14px;border-bottom:1px solid var(--line2);}
+  .grp.cu td{background:var(--cu-soft);color:#0a5c3e;}
+  .grp .meta{font-weight:400;color:var(--muted);font-size:11.5px;}
+
+  .y{color:var(--yes);font-weight:600;} .n{color:var(--no);font-weight:600;} .p{color:var(--partial);font-weight:600;}
+  .apy{font-weight:600;}
+  .hi{background:#fff8e6;border-radius:4px;padding:0 4px;font-weight:600;}
+  .free{color:var(--yes);font-weight:600;}
+
+  .footnotes{margin-top:34px;font-size:12px;color:var(--muted);max-width:980px;line-height:1.55;}
+  .footnotes h4{color:var(--ink);font-size:13px;margin:0 0 6px;}
+  .footnotes p{margin:0 0 8px;}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin:6px 0 0;font-size:12.5px;color:var(--muted);}
+  .legend span{display:inline-flex;align-items:center;gap:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Banks &amp; Credit Unions in Roseburg, Oregon</h1>
+  <p class="sub">Personal checking accounts and certificates of deposit — minimums, fees, rates, and standout services.</p>
+  <p class="asof">Compiled June 15, 2026 from each institution's official website. Rates change frequently and several institutions publish rates only by ZIP code or in-branch — confirm current figures before opening an account. As-of dates are noted per institution.</p>
+
+  <!-- ROUND-UP SUMMARY -->
+  <div class="roundup">
+    <h3>⭐ Round-up to savings — your priority feature</h3>
+    <p>Does the institution automatically round debit-card purchases up to the nearest dollar and move the difference into savings? Here's the quick verdict across all 12 institutions.</p>
+    <div class="chips">
+      <span class="chip"><span class="dot y"></span>U.S. Bank <small>"Spend &amp; Save"</small></span>
+      <span class="chip"><span class="dot y"></span>Rogue CU <small>"Save the Change"</small></span>
+      <span class="chip"><span class="dot y"></span>OCCU <small>"Change Jar"</small></span>
+      <span class="chip"><span class="dot y"></span>Peak CU <small>"Round Up &amp; Save"</small></span>
+      <span class="chip"><span class="dot y"></span>First Community CU <small>debit round-up</small></span>
+      <span class="chip"><span class="dot p"></span>Wells Fargo <small>flat $1, not a round-up</small></span>
+      <span class="chip"><span class="dot n"></span>Umpqua/Columbia</span>
+      <span class="chip"><span class="dot n"></span>First Interstate</span>
+      <span class="chip"><span class="dot n"></span>Banner Bank</span>
+      <span class="chip"><span class="dot n"></span>Chase <small>(US)</small></span>
+      <span class="chip"><span class="dot n"></span>Oregon Pacific</span>
+      <span class="chip"><span class="dot n"></span>Cascade CU</span>
+    </div>
+    <div class="legend">
+      <span><span class="dot y"></span> Yes — true purchase round-up</span>
+      <span><span class="dot p"></span> Partial — auto-save, but not a round-up</span>
+      <span><span class="dot n"></span> No program found</span>
+    </div>
+  </div>
+
+  <!-- ================= CHECKING ================= -->
+  <h2>Personal Checking Accounts <span class="tag">CHECKING</span></h2>
+  <p class="lead">One row per account. "Min. to open" is the opening deposit; "Avoid monthly fee" lists what waives the maintenance charge. Most basic checking is non-interest-bearing; credit-union "rewards" accounts pay high rates only when monthly activity requirements are met.</p>
+
+  <div class="tablecard"><div class="scroll">
+  <table>
+    <thead>
+      <tr>
+        <th style="min-width:170px">Account</th>
+        <th>Min. to open</th>
+        <th>Monthly fee</th>
+        <th style="min-width:230px">How to avoid the fee</th>
+        <th>Interest / APY</th>
+        <th style="min-width:240px">Notable services</th>
+        <th>Round-up</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <!-- UMPQUA -->
+      <tr class="grp"><td colspan="7">🏦 Umpqua Bank <span class="meta">(now operating as Columbia Bank) · rates as of 2/17/2026</span></td></tr>
+      <tr>
+        <td><span class="acct">Foundation Checking</span><span class="note">Entry-level / new-to-banking</span></td>
+        <td>$25</td><td>$3</td>
+        <td>Under 18; or military benefit (VBBP)</td>
+        <td>None</td>
+        <td>No overdraft fees, BankOn certified, debit card &amp; mobile</td>
+        <td class="n">No</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Embark Checking</span><span class="note">Most popular everyday account</span></td>
+        <td>$25</td><td class="free">$0</td>
+        <td>No maintenance fee; $3 paper-statement fee waived with e-statements or age 62+</td>
+        <td>None</td>
+        <td>Up to $10/cycle ATM rebates (w/ $2,500 avg bal); free linked savings</td>
+        <td class="n">No</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Pinnacle Checking</span><span class="note">Premium / interest-bearing</span></td>
+        <td>$200</td><td>$20</td>
+        <td>$15,000 daily balance; or $25,000 combined deposits + loans</td>
+        <td>0.01%–0.03% APY (tiered)</td>
+        <td>Up to $25/cycle ATM rebates, free wires &amp; cashier's checks, 5 free savings/MM</td>
+        <td class="n">No</td>
+      </tr>
+
+      <!-- FIRST INTERSTATE -->
+      <tr class="grp"><td colspan="7">🏦 First Interstate Bank <span class="meta">checking disclosure eff. 12/19/2025</span></td></tr>
+      <tr>
+        <td><span class="acct">Basic Checking</span><span class="note">Standard everyday account</span></td>
+        <td>$25</td><td>$5</td>
+        <td>$250 daily balance; or 1 direct deposit/cycle; or any owner age 14–24</td>
+        <td>None</td>
+        <td>Unlimited checks, MoneyPass ATMs, overdraft protection eligible</td>
+        <td class="n">No</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Select Checking</span><span class="note">Interest-bearing, mid-tier</span></td>
+        <td>$25</td><td>$15</td>
+        <td>$1,500 daily balance; or $5,000 combined deposits; or owner age 60+</td>
+        <td>0.10% APY</td>
+        <td>Free 1st check box, +0.05% CD rate bonus, safe-deposit discount</td>
+        <td class="n">No</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Premier Checking</span><span class="note">Top tier / interest-bearing</span></td>
+        <td>$25</td><td>$25</td>
+        <td>$10,000 daily balance; or $50,000 combined deposits</td>
+        <td>0.10%–0.25% APY (tiered)</td>
+        <td>Free official checks &amp; wires, 0.50% loan discount, +0.10% CD bonus</td>
+        <td class="n">No</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Simple Banking</span><span class="note">Checkless, no-overdraft / BankOn</span></td>
+        <td>$25</td><td>$5</td>
+        <td class="n">Not waivable</td>
+        <td>None</td>
+        <td>No checks, no overdraft fees, debit card, MoneyPass ATMs</td>
+        <td class="n">No</td>
+      </tr>
+
+      <!-- WELLS FARGO -->
+      <tr class="grp"><td colspan="7">🏦 Wells Fargo</td></tr>
+      <tr>
+        <td><span class="acct">Clear Access Banking</span><span class="note">Checkless, no overdraft</span></td>
+        <td>$25</td><td>$5</td>
+        <td>Owner age 13–24; or $250+ qualifying electronic deposits/period</td>
+        <td>None</td>
+        <td>No overdraft fees, Early Pay Day, debit card</td>
+        <td class="p">No*</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Everyday Checking</span><span class="note">Flagship standard account</span></td>
+        <td>$25</td><td>$15</td>
+        <td>$500+ deposits/period; or $1,500 daily balance; or $5,000 linked; or age 17–24</td>
+        <td>None</td>
+        <td>Check writing, Early Pay Day, overdraft services</td>
+        <td class="p">No*</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Prime Checking</span><span class="note">Interest, relationship tier</span></td>
+        <td>$25</td><td>$25</td>
+        <td>$20,000 in linked balances</td>
+        <td>Yes (very low)</td>
+        <td>$0 non-WF ATM fees, fee reimbursements, free cashier's checks, relationship rates</td>
+        <td class="p">No*</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Premier Checking</span><span class="note">Top relationship tier</span></td>
+        <td>$25</td><td>$35</td>
+        <td>$250,000 in linked balances (or first 6 months)</td>
+        <td>Yes (relationship rates)</td>
+        <td>0% intl debit fee, unlimited ATM reimbursement, Premier client service</td>
+        <td class="p">No*</td>
+      </tr>
+
+      <!-- US BANK -->
+      <tr class="grp"><td colspan="7">🏦 U.S. Bank <span class="meta">fees eff. 5/11/2026 · ZIP 97470</span></td></tr>
+      <tr>
+        <td><span class="acct">Bank Smartly Checking</span><span class="note">Flagship / interest-bearing</span></td>
+        <td>$25</td><td>$12</td>
+        <td>$1,500 in direct deposits; or $1,500 avg balance; or Smart Rewards Gold+; or eligible group (youth/senior/military)</td>
+        <td>Yes, tiered (very low)</td>
+        <td>Smart Rewards tiers, free Greenlight kids' account, free credit score, Zelle</td>
+        <td class="y">Yes</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Safe Debit Account</span><span class="note">Checkless, no overdraft</span></td>
+        <td>$25</td><td>$4.95</td>
+        <td class="n">Not waivable</td>
+        <td>None</td>
+        <td>No checks, no overdraft fees, debit card, mobile deposit, Zelle</td>
+        <td class="y">Yes</td>
+      </tr>
+
+      <!-- BANNER -->
+      <tr class="grp"><td colspan="7">🏦 Banner Bank <span class="meta">APY as of 5/1/2026</span></td></tr>
+      <tr>
+        <td><span class="acct">Banner's Digital Account</span><span class="note">Digital-first</span></td>
+        <td>$25</td><td class="free">$0</td>
+        <td>No monthly fee</td>
+        <td>None</td>
+        <td>Fully digital onboarding, debit card, mobile banking</td>
+        <td class="n">No</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Connected Checking</span><span class="note">Low-cost everyday</span></td>
+        <td>$50</td><td>$4</td>
+        <td>$500 daily balance; or $500+ direct deposits/cycle; or age 24 &amp; under</td>
+        <td>None</td>
+        <td>Pairs with Connected Savings auto-save plan</td>
+        <td class="n">No</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Rewards Checking</span><span class="note">Rewards-oriented</span></td>
+        <td>—</td><td>—</td>
+        <td class="note" style="color:var(--warn)">Not published — confirm with branch</td>
+        <td>None</td>
+        <td>Rewards program (details not public)</td>
+        <td class="n">No</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Banner's Best Checking</span><span class="note">Premium / interest-bearing</span></td>
+        <td>—</td><td>$12</td>
+        <td>$5,000 daily balance; or $10,000 avg daily; or $25,000 combined relationship</td>
+        <td>0.02%–0.05% APY (tiered)</td>
+        <td><strong>+0.25% on all Banner CDs</strong> incl. specials</td>
+        <td class="n">No</td>
+      </tr>
+
+      <!-- CHASE -->
+      <tr class="grp"><td colspan="7">🏦 Chase (JPMorgan Chase)</td></tr>
+      <tr>
+        <td><span class="acct">Chase Secure Banking</span><span class="note">No-overdraft account</span></td>
+        <td class="free">$0</td><td>$4.95</td>
+        <td>$250+ electronic deposits/period (or age 17–24)</td>
+        <td>None</td>
+        <td>No overdraft fees, no fees on everyday transactions</td>
+        <td class="n">No</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Chase Total Checking</span><span class="note">Most popular</span></td>
+        <td class="free">$0</td><td>$15</td>
+        <td>$500+ deposits/mo; or $1,500 beginning-day balance; or $5,000 avg linked</td>
+        <td>None</td>
+        <td>Frequent new-account bonus offers, large branch/ATM network</td>
+        <td class="n">No</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Chase Premier Plus Checking</span><span class="note">Interest-bearing</span></td>
+        <td class="free">$0</td><td>$25</td>
+        <td>$15,000 avg balance linked; or qualifying Chase mortgage</td>
+        <td>0.01% APY</td>
+        <td>Service fee waivers (money orders, cashier's checks)</td>
+        <td class="n">No</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Chase Private Client</span><span class="note">Premium relationship</span></td>
+        <td class="free">$0</td><td>$35</td>
+        <td>$150,000+ in Chase deposits + J.P. Morgan investments</td>
+        <td>Yes (very low)</td>
+        <td>Dedicated banker, waived fees, relationship CD rates</td>
+        <td class="n">No</td>
+      </tr>
+
+      <!-- OREGON PACIFIC -->
+      <tr class="grp"><td colspan="7">🏦 Oregon Pacific Bank <span class="meta">community bank; interest rates not published online</span></td></tr>
+      <tr>
+        <td><span class="acct">E-Checking</span><span class="note">Paperless / electronic users</span></td>
+        <td>$100</td><td>$7 (net $3)</td>
+        <td>$4 credit with e-statements; waived for owners 18 &amp; under</td>
+        <td>None</td>
+        <td>$0.50 per check/Bill Pay item; free MoneyPass ATMs</td>
+        <td class="n">No</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Unlimited Checking</span><span class="note">Standard</span></td>
+        <td>$100</td><td>$8</td>
+        <td>$1,000 avg daily balance</td>
+        <td>None</td>
+        <td>Free 1st check box, unlimited check writing</td>
+        <td class="n">No</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Benefits Interest Checking</span><span class="note">Interest-bearing</span></td>
+        <td>$100</td><td>$12</td>
+        <td>$2,500 avg daily balance</td>
+        <td>Yes — rate not published (ask banker)</td>
+        <td>Free 1st check box, 3 free cashier's checks/mo</td>
+        <td class="n">No</td>
+      </tr>
+
+      <!-- ROGUE CU -->
+      <tr class="grp cu"><td colspan="7">🤝 Rogue Credit Union <span class="meta">rates as of 6/15/2026 · $5/mo membership participation fee, easily waived</span></td></tr>
+      <tr>
+        <td><span class="acct">Regular Checking</span><span class="note">Traditional, free</span></td>
+        <td class="free">$0</td><td class="free">$0</td>
+        <td>No fee</td>
+        <td>0%</td>
+        <td>Free debit + 1st check box, overdraft protection, early direct deposit, "Save the Change" available</td>
+        <td class="y">Yes</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Super Checking</span><span class="note">Higher-balance</span></td>
+        <td>—</td><td>Fee unless $1,000 bal</td>
+        <td>$1,000 balance</td>
+        <td>0.05% APY</td>
+        <td>Dividends + all Regular Checking benefits</td>
+        <td class="y">Yes</td>
+      </tr>
+      <tr>
+        <td><span class="acct">MyRewards Checking</span><span class="note">High-yield rewards</span></td>
+        <td class="free">$0</td><td>$10</td>
+        <td>$1,000 deposited + 10 transactions + paperless (all monthly)</td>
+        <td><span class="hi">3.00% APY</span> on first $1,000 (0% above)</td>
+        <td>1% cash back on a qualifying loan's interest; free debit &amp; checks</td>
+        <td class="y">Yes</td>
+      </tr>
+
+      <!-- OCCU -->
+      <tr class="grp cu"><td colspan="7">🤝 OCCU (Oregon Community Credit Union) <span class="meta">APY eff. 4/16/2026</span></td></tr>
+      <tr>
+        <td><span class="acct">Activate Rewards Checking</span><span class="note">High-yield rewards</span></td>
+        <td class="free">None</td><td class="free">$0</td>
+        <td>No fee; rewards require eStatements + login + debit use + direct deposit</td>
+        <td><span class="hi">2.00% APY</span> (first $20k) when qualified; else 0.05%</td>
+        <td>1% debit cash back (w/ $2,500 avg bal, max $30/mo); ATM fee credits; +0.25% on linked savings</td>
+        <td class="y">Yes</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Kickstart Cashback</span><span class="note">Young adult</span></td>
+        <td class="free">None</td><td class="free">$0</td>
+        <td>No fee; cash back requires eStatements + login + 10 debits + 1 direct deposit</td>
+        <td>0%</td>
+        <td>1% cash back on debits $5+ (max $25/mo); early direct deposit</td>
+        <td class="y">Yes</td>
+      </tr>
+
+      <!-- FIRST COMMUNITY -->
+      <tr class="grp cu"><td colspan="7">🤝 First Community Credit Union (Oregon) <span class="meta">disclosure eff. 2/17/2026 · $1 membership share</span></td></tr>
+      <tr>
+        <td><span class="acct">Basic Checking</span><span class="note">Free share-draft</span></td>
+        <td class="note" style="color:var(--warn)">~$25 (unconf.)</td><td class="free">$0</td>
+        <td>No fee; $3 paper-statement fee waived w/ eStatements, $500 balance, or direct deposit</td>
+        <td>None</td>
+        <td>Free 1st check box (free ongoing for members 50+ w/ direct deposit)</td>
+        <td class="y">Yes</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Cashback Checking</span><span class="note">Rewards</span></td>
+        <td class="note" style="color:var(--warn)">~$25 (unconf.)</td><td class="free">$0</td>
+        <td>No fee even if rewards not earned</td>
+        <td>Up to 1% cash back, max $10/mo</td>
+        <td>Requires 1 direct deposit + 25 debits + eStatements to earn cash back</td>
+        <td class="y">Yes</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Interest Checking</span><span class="note">Interest-bearing</span></td>
+        <td class="note" style="color:var(--warn)">~$25 (unconf.)</td><td>$9</td>
+        <td>$1,000 minimum monthly balance</td>
+        <td>~0.02%–0.07% APY (tiered)</td>
+        <td>Interest credited monthly; standard digital banking</td>
+        <td class="y">Yes</td>
+      </tr>
+
+      <!-- CASCADE -->
+      <tr class="grp cu"><td colspan="7">🤝 Cascade Community Credit Union <span class="meta">Roseburg-based · rates eff. 1/1/2026 · $1 membership share</span></td></tr>
+      <tr>
+        <td><span class="acct">Pathfinder Checking</span><span class="note">Single consumer account</span></td>
+        <td class="free">None</td><td class="free">$0</td>
+        <td>No fee (stays free even if rewards not earned)</td>
+        <td>0.25% APY (≤$1,000); 0.02% above. Requires eStatements + 12 card purchases + 1 ACH/mo</td>
+        <td>ATM surcharge refunds when qualified; instant-issue debit; Zelle; CO-OP ATMs</td>
+        <td class="n">No</td>
+      </tr>
+
+      <!-- PEAK -->
+      <tr class="grp cu"><td colspan="7">🤝 Peak Credit Union <span class="meta">formerly NW Community CU / TwinStar · Kline St branch · rates as of 1/5/2026 · savings account required</span></td></tr>
+      <tr>
+        <td><span class="acct">Peak High Yield Checking</span><span class="note">High-yield rewards</span></td>
+        <td>$25</td><td class="free">$0</td>
+        <td>No fee with eStatements</td>
+        <td><span class="hi">5.00% APY</span> (≤$25k) w/ 25 debits; or 3.00% w/ 12 debits; else 0.05%</td>
+        <td>Up to $25/mo ATM refunds; links to Peak Saver (up to 4.00% APY); early direct deposit</td>
+        <td class="y">Yes</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Peak Cash Back Checking</span><span class="note">Rewards</span></td>
+        <td>$25</td><td class="free">$0</td>
+        <td>No fee with eStatements</td>
+        <td>0% (cash-back instead)</td>
+        <td>Up to $10/mo cash back + $25/mo ATM refunds (need 12 debits + eStatements)</td>
+        <td class="y">Yes</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Basic Checking</span><span class="note">No-frills everyday</span></td>
+        <td class="note" style="color:var(--warn)">Not published</td><td class="free">$0 (low/no fee)</td>
+        <td>Confirm specifics with CU</td>
+        <td>None</td>
+        <td>Free digital tools, debit card</td>
+        <td class="y">Yes</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Outfitters Checking</span><span class="note">Teen, ages 13–20</span></td>
+        <td>$25</td><td class="free">$0</td>
+        <td>No fee</td>
+        <td>None</td>
+        <td>Free debit card, beginner-friendly tools</td>
+        <td class="y">Yes</td>
+      </tr>
+
+    </tbody>
+  </table>
+  </div></div>
+
+  <!-- ================= CDs ================= -->
+  <h2>Certificates of Deposit (CDs) <span class="tag">CDs / SHARE CERTIFICATES</span></h2>
+  <p class="lead">One row per institution. APYs are the published figures as of the dates shown; promotional/"special" terms (highlighted) are usually the rate leaders and may require new money. Several national banks publish CD rates only by ZIP code or in-branch, so those figures are approximate.</p>
+
+  <div class="tablecard"><div class="scroll">
+  <table>
+    <thead>
+      <tr>
+        <th style="min-width:170px">Institution</th>
+        <th>Min. to open</th>
+        <th style="min-width:330px">Terms &amp; published APYs</th>
+        <th>Top rate</th>
+        <th style="min-width:200px">Notable features</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="grp"><td colspan="5">🏦 Banks</td></tr>
+      <tr>
+        <td><span class="acct">Umpqua / Columbia Bank</span></td>
+        <td>$1,000<span class="note">$10k for 6-mo special</span></td>
+        <td><span class="hi">6-mo special 3.20%</span> (new money) · 12-mo 2.50% · most standard terms 0.01–0.10% · 2-yr Bump CD 0.10%</td>
+        <td class="apy hi">3.20%</td>
+        <td>2-year Bump-Rate CD (one rate increase); IRA CDs</td>
+      </tr>
+      <tr>
+        <td><span class="acct">First Interstate Bank</span></td>
+        <td>$1,000</td>
+        <td class="note" style="color:var(--warn)">APYs not published online (ZIP-gated). Third-party data suggests low rates (~0.1%–1%). Confirm with branch (855-342-3400).</td>
+        <td class="apy">~low</td>
+        <td>+0.05% (Select) / +0.10% (Premier) checking-relationship rate bonus</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Wells Fargo</span></td>
+        <td>$2,500 std<span class="note">$5,000 special</span></td>
+        <td>Standard 3/6/12-mo (low, ~1–1.5%); specials ~7-mo 3.24%, ~11-mo 2.99% <span class="note">(3rd-party, JS-gated — verify)</span></td>
+        <td class="apy">~3.24%</td>
+        <td>Relationship APY w/ Prime/Premier checking; auto-renew; 10-day grace</td>
+      </tr>
+      <tr>
+        <td><span class="acct">U.S. Bank</span></td>
+        <td>$500 std<span class="note">$1,000 special/step/trade</span></td>
+        <td><span class="hi">5-mo special 3.35%</span> · 9-mo 2.85% · 13-mo 1.71% · standard terms low <span class="note">(verify ZIP 97470)</span></td>
+        <td class="apy hi">3.35%</td>
+        <td>Step Up CD (auto rate increases) &amp; Trade Up CD (one-time rate raise)</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Banner Bank</span></td>
+        <td>$2,500</td>
+        <td>Specials: 9-mo <span class="hi">3.56%</span> · 7-mo 3.05% · 13-mo 2.79% · 36-mo 0.75% <span class="note">(max rates incl. Banner's Best bonus)</span></td>
+        <td class="apy hi">3.56%</td>
+        <td>36-mo special has one-time bump option; daily compounding; 10-day grace</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Chase</span></td>
+        <td>$1,000</td>
+        <td>Standard rates very low (~0.01–0.05%); relationship up to ~2% on longer terms; occasional promos up to ~4% <span class="note">(ZIP/relationship-gated — verify)</span></td>
+        <td class="apy">~4%*</td>
+        <td>Relationship rates require Premier Plus/Private Client; 1–120 mo terms</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Oregon Pacific Bank</span></td>
+        <td class="note" style="color:var(--warn)">Not published</td>
+        <td class="note" style="color:var(--warn)">CD rates, terms &amp; minimums not published online — contact a Relationship Banker.</td>
+        <td class="apy">n/a</td>
+        <td>Relationship-banking model</td>
+      </tr>
+
+      <tr class="grp cu"><td colspan="5">🤝 Credit Unions (Share Certificates)</td></tr>
+      <tr>
+        <td><span class="acct">Rogue Credit Union</span></td>
+        <td>$500<span class="note">$100 add-on</span></td>
+        <td>6/12/24-mo 3.35% · 30-mo Bump 3.35% · <span class="hi">36–72-mo 3.45%</span> · 12-mo add-on 3.35% <span class="note">(eff. 3/19/2026)</span></td>
+        <td class="apy hi">3.45%</td>
+        <td>30-mo Bump-Rate cert; 12-mo Add-On cert (deposit anytime); IRA certs</td>
+      </tr>
+      <tr>
+        <td><span class="acct">OCCU</span></td>
+        <td>$500<span class="note">$100k jumbo</span></td>
+        <td><span class="hi">7-mo &amp; 13-mo promo 3.50%</span> · 24/36-mo 3.15% · 18-mo 3.00% · 12-mo 1.80% <span class="note">(eff. 3/5/2026)</span></td>
+        <td class="apy hi">3.50%</td>
+        <td>Bump-up certs (raise rate + add deposit once per term)</td>
+      </tr>
+      <tr>
+        <td><span class="acct">First Community CU (OR)</span></td>
+        <td>$1,000<span class="note">$100 under 21</span></td>
+        <td><span class="hi">9-mo promo ~3.0–3.85%</span> (new money, tiered) · 3-mo ~1.5–1.7% · 6-mo ~1.6–2.6% · 1–5-yr ~1.5–2.7% <span class="note">(eff. 2/17/2026)</span></td>
+        <td class="apy hi">~3.85%</td>
+        <td>Balance-tiered APYs (higher balance = higher rate); new-money 9-mo promo leader</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Cascade Community CU</span></td>
+        <td>$500</td>
+        <td>6-mo 2.00% · 12-mo 2.50% · 18/24-mo 2.75% · <span class="hi">36/48/60-mo 3.00%</span> <span class="note">(eff. 1/1/2026)</span></td>
+        <td class="apy hi">3.00%</td>
+        <td>Dividends compound daily; dividends withdrawable without penalty</td>
+      </tr>
+      <tr>
+        <td><span class="acct">Peak Credit Union</span></td>
+        <td>$500<span class="note">$100 youth · $25 Save-to-Win</span></td>
+        <td><span class="hi">7-mo promo 3.25%</span> · 13/19-mo promo 3.00% · 6-mo 2.60% · 12-mo 2.50% · 18-mo 2.15% · 36–60-mo 2.00–2.05% <span class="note">(eff. 1/5/2026; IRA ~0.10% higher)</span></td>
+        <td class="apy hi">3.25%</td>
+        <td>"Save to Win" prize-linked certificate; IRA certs slightly higher</td>
+      </tr>
+    </tbody>
+  </table>
+  </div></div>
+
+  <div class="footnotes">
+    <h4>Notes &amp; caveats</h4>
+    <p><strong>* Wells Fargo "Save As You Go"</strong> transfers a flat $1 per debit/Bill Pay transaction into savings — it is <em>not</em> a true round-up to the nearest dollar, so it's marked "No*." <strong>Chase Autosave</strong> (US) makes scheduled or percentage-of-deposit transfers, not purchase round-ups (the debit round-up exists only at Chase UK).</p>
+    <p><strong>Round-up programs that do what you asked</strong> (round debit purchases up to the nearest dollar, move the difference to savings): U.S. Bank "Spend &amp; Save," Rogue CU "Save the Change," OCCU "Change Jar," Peak CU "Round Up &amp; Save," and First Community CU's debit round-up (program name not confirmed). Among the five, the credit unions also pair round-ups with high-yield savings, which compounds the benefit.</p>
+    <p><strong>Rates are volatile and location-specific.</strong> U.S. Bank, Wells Fargo, First Interstate, and Chase publish CD/checking rates by ZIP code or only in-branch; figures shown for those four are either the default-ZIP published rate or third-party estimates and should be reconfirmed for Roseburg (ZIP 97470/97471). Credit-union and community-bank rates were taken from each institution's official rate sheet on the date noted.</p>
+    <p><strong>Umpqua Bank</strong> legally operates as <strong>Columbia Bank</strong> (Columbia Banking System) following their merger; product pages now live on columbiabank.com. <strong>Peak Credit Union</strong> is the rebrand of the former Northwest Community Credit Union after its merger with TwinStar (rebranded Sept. 2025); it runs the Roseburg Kline St branch.</p>
+    <p><strong>Items not publicly available</strong> (require a call/branch visit): First Interstate's exact CD APYs and term list for Oregon; Oregon Pacific Bank's CD rates, terms, minimums, and checking interest rates; Banner Rewards Checking fee/waiver and standard CD term APYs; First Community (OR) checking opening minimums and round-up program name; Peak Basic Checking specifics.</p>
+    <h4>Sources</h4>
+    <p>columbiabank.com · firstinterstatebank.com · wellsfargo.com · usbank.com · bannerbank.com · chase.com · oregonpacificbank.com · roguecu.org · myoccu.org · myfirstccu.org · cascadecu.org · peakcu.org · branch lists from usbanklocations.com, branchspot.com, creditunionsonline.com, and Oregon DFR.</p>
+  </div>
+
+</div>
+</body>
+</html>
